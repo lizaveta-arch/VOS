@@ -1,0 +1,58 @@
+﻿<Window x:Class="VirtualEduClient.AdminWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Панель администратора" Height="700" Width="1100" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="240"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="White" BorderBrush="{StaticResource BorderColor}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="70"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="70"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <Border Width="32" Height="32" Background="{StaticResource PrimaryColor}" CornerRadius="8" Margin="0,0,10,0">
+                        <TextBlock Text="A" Foreground="White" FontWeight="Bold" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Админ-панель" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource TextColor}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="10,20">
+                    <!-- Добавили имена кнопкам и обработчики нажатий -->
+                    <Button Name="btnTabStudents" Content="Студенты" Style="{StaticResource PrimaryButton}" Margin="0,0,0,10" HorizontalContentAlignment="Left" Padding="20,12" Click="btnTabStudents_Click"/>
+                    <Button Name="btnTabTeachers" Content="Преподаватели" Style="{StaticResource SecondaryButton}" Margin="0,0,0,10" HorizontalContentAlignment="Left" Padding="20,12" BorderThickness="0" Click="btnTabTeachers_Click"/>
+                    <Button Name="btnTabCourses" Content="Курсы" Style="{StaticResource SecondaryButton}" Margin="0,0,0,10" HorizontalContentAlignment="Left" Padding="20,12" BorderThickness="0" Click="btnTabCourses_Click"/>
+                </StackPanel>
+
+                <Button Grid.Row="2" Content="Выйти" Style="{StaticResource SecondaryButton}" Margin="10,0,10,20" HorizontalContentAlignment="Left" Padding="20,12" BorderThickness="0" Foreground="#EF4444" Click="btnLogout_Click"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="1" Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Name="lblTableTitle" Grid.Row="0" Text="Управление студентами" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextColor}" Margin="0,0,0,20"/>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+                <Button Content="+ Добавить" Style="{StaticResource PrimaryButton}" Margin="0,0,10,0" Click="btnAdd_Click"/>
+                <Button Content="Обновить" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Click="btnRefresh_Click"/>
+                <Button Content="Сохранить изменения" Style="{StaticResource PrimaryButton}" Background="#FF4FB77B" Click="btnSave_Click"/>
+            </StackPanel>
+
+            <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="1">
+                <DataGrid x:Name="MainDataGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="False" RowHeaderWidth="0">
+                </DataGrid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
