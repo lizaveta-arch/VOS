@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Новый профиль",
+    "Projects": [
+      {
+        "Path": "..\\VirtualEduAPI\\VirtualEduAPI\\VirtualEduAPI.csproj",
+        "Action": "StartWithoutDebugging"
+      },
+      {
+        "Path": "VirtualEduClient\\VirtualEduClient.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
